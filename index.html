@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabela Xavier | Portfólio de Dados e BI</title>
+<meta name="description" content="Portfólio de dashboards em Power BI de Isabela Xavier, Analista de Dados.">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1b2033; --muted:#5d6478;
+    --navy:#14213d; --accent:#f2c811; --line:#e3e6ee; --tag:#eef1f8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  header{background:var(--navy);color:#fff;padding:72px 0 64px}
+  .eyebrow{display:inline-block;background:var(--accent);color:var(--navy);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+  h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;margin:18px 0 12px}
+  .lead{max-width:720px;color:#cfd5e6;font-size:1.1rem}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid rgba(255,255,255,.25)}
+  .btn.primary{background:var(--accent);color:var(--navy);border-color:var(--accent)}
+  .btn:hover{filter:brightness(1.08)}
+
+  section{padding:64px 0}
+  h2{font-size:1.7rem;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:32px}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .skill h3{font-size:1rem;margin-bottom:6px}
+  .skill p{color:var(--muted);font-size:.93rem}
+
+  .project{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:40px;box-shadow:0 2px 10px rgba(20,33,61,.05)}
+  .project-head{padding:28px 28px 20px}
+  .project-head h3{font-size:1.35rem;margin-bottom:8px}
+  .project-head p{color:var(--muted);max-width:860px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{background:var(--tag);color:var(--navy);font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px}
+  .frame{position:relative;width:100%;aspect-ratio:16/9.6;background:#eceff5;border-top:1px solid var(--line)}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .frame .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.95rem}
+  .project-foot{padding:14px 28px;font-size:.9rem;border-top:1px solid var(--line)}
+  .project-foot a{color:var(--navy);font-weight:600}
+
+  footer{background:var(--navy);color:#cfd5e6;padding:36px 0;font-size:.9rem}
+  footer a{color:#fff}
+  @media (max-width:640px){.project-head{padding:22px 20px 16px}.project-foot{padding:12px 20px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Portfólio de BI</span>
+    <h1>Isabela Xavier</h1>
+    <p class="lead">Analista de Dados com foco em Business Intelligence, modelagem de dados e automação de processos. Transformo dados de vendas, custos e clientes em dashboards e análises que apoiam a tomada de decisão.</p>
+    <div class="links">
+      <a class="btn primary" href="#projetos">Ver projetos</a>
+      <a class="btn" href="https://www.linkedin.com/in/isabela-xavier-kjffsdhbn/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:isabelavitoria.8093@gmail.com">E-mail</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>O que eu faço</h2>
+    <p class="sub">Do dado bruto ao insight, em todas as etapas.</p>
+    <div class="skills">
+      <div class="skill"><h3>Visualização e BI</h3><p>Power BI, DAX, modelagem dimensional e design de dashboards orientados a decisão.</p></div>
+      <div class="skill"><h3>Tratamento de dados</h3><p>Power Query (M), Excel avançado e pipelines de padronização e limpeza.</p></div>
+      <div class="skill"><h3>Bancos de dados</h3><p>SQL, PostgreSQL e Supabase para extração, views e integração entre sistemas.</p></div>
+      <div class="skill"><h3>Automação</h3><p>Integrações via API, aplicações web e rotinas que eliminam trabalho manual.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <h2>Projetos</h2>
+    <p class="sub">Dashboards interativos: clique, filtre e navegue pelas páginas. Os dados são fictícios.</p>
+    <div id="lista-projetos"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Isabela Xavier · Rio de Janeiro, RJ ·
+    <a href="https://www.linkedin.com/in/isabela-xavier-kjffsdhbn/" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="mailto:isabelavitoria.8093@gmail.com">isabelavitoria.8093@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   PARA ADICIONAR UM PROJETO: copie um bloco { ... } abaixo,
+   cole no fim da lista e troque título, descrição, ferramentas
+   e o link do "Publicar na web" do Power BI.
+   ========================================================= */
+const projetos = [
+  {
+    titulo: "Viaja Holé",
+    descricao: "Dashboard desenvolvido para a Viaja Holé, agência de viagens e operadora de turismo especializada no público LGBTQIA+, que oferece pacotes completos, roteiros em grupo, cruzeiros temáticos e viagens para grandes eventos no Brasil e no exterior. O painel reúne os principais indicadores do negócio para apoiar as decisões comerciais da agência.",
+    ferramentas: ["Power BI", "DAX", "Power Query"],
+    link: "https://app.powerbi.com/view?r=eyJrIjoiODMxZTlmODQtZmM0Ni00MDU0LWIwYWQtMmExNjAxNGQxY2NkIiwidCI6IjRkZjEyZWRmLTI3ODctNGRkMC1hYjYxLTdjN2E3ZjU4NWRjMiJ9"
+  }
+];
+
+const alvo = document.getElementById("lista-projetos");
+projetos.forEach(p => {
+  const el = document.createElement("article");
+  el.className = "project";
+  el.innerHTML = `
+    <div class="project-head">
+      <h3></h3><p></p>
+      <div class="tags">${p.ferramentas.map(f => `<span class="tag"></span>`).join("")}</div>
+    </div>
+    <div class="frame">
+      ${p.link
+        ? `<iframe title="" loading="lazy" allowfullscreen></iframe>`
+        : `<div class="placeholder">Dashboard em breve</div>`}
+    </div>
+    ${p.link ? `<div class="project-foot"><a target="_blank" rel="noopener">Abrir em tela cheia ↗</a></div>` : ""}
+  `;
+  el.querySelector("h3").textContent = p.titulo;
+  el.querySelector("p").textContent = p.descricao;
+  el.querySelectorAll(".tag").forEach((t, i) => t.textContent = p.ferramentas[i]);
+  if (p.link) {
+    const f = el.querySelector("iframe");
+    f.src = p.link; f.title = p.titulo;
+    el.querySelector(".project-foot a").href = p.link;
+  }
+  alvo.appendChild(el);
+});
+</script>
+</body>
+</html>
