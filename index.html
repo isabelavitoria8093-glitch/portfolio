@@ -35,6 +35,7 @@
 
   .project{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:40px;box-shadow:0 2px 10px rgba(20,33,61,.05)}
   .project-head{padding:28px 28px 20px}
+  .etapa{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6d00;background:#fdf4cc;padding:3px 10px;border-radius:4px;margin-bottom:10px}
   .project-head h3{font-size:1.35rem;margin-bottom:8px}
   .project-head p{color:var(--muted);max-width:860px}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -81,7 +82,7 @@
 <section id="projetos" style="padding-top:0">
   <div class="wrap">
     <h2>Projetos</h2>
-    <p class="sub">Dashboards interativos: clique, filtre e navegue pelas páginas. Os dados são fictícios.</p>
+    <p class="sub">Em ordem de evolução, dos primeiros estudos aos projetos finais da formação. Os dashboards são interativos: clique, filtre e navegue pelas páginas.</p>
     <div id="lista-projetos"></div>
   </div>
 </section>
@@ -102,10 +103,32 @@
    ========================================================= */
 const projetos = [
   {
+    etapa: "01 · Aprendizado",
+    titulo: "Primeiros passos no Power BI",
+    descricao: "Meu primeiro dashboard, feito para aprender a ferramenta na prática: importação e tratamento de dados no Power Query, criação das primeiras medidas em DAX e montagem de visuais com filtros e segmentações.",
+    ferramentas: ["Power BI", "Power Query", "DAX"],
+    link: "https://app.powerbi.com/view?r=eyJrIjoiYjc0Y2ZhMDUtNGIyNS00YmVhLTgwMTAtOTAwZmU4YThhYTdiIiwidCI6IjRkZjEyZWRmLTI3ODctNGRkMC1hYjYxLTdjN2E3ZjU4NWRjMiJ9"
+  },
+  {
+    etapa: "02 · Aprendizado",
+    titulo: "Aprofundando modelagem e DAX",
+    descricao: "Segundo projeto de estudo, com foco em evoluir a técnica: modelagem de dados com relacionamentos entre tabelas, medidas DAX mais elaboradas e um layout pensado para a leitura rápida dos indicadores.",
+    ferramentas: ["Power BI", "DAX", "Modelagem de dados"],
+    link: "https://app.powerbi.com/view?r=eyJrIjoiOWQzMWZhZjktMjFlNC00MzhkLWFhZTYtZWEyYjlmZGZkMzVhIiwidCI6IjRkZjEyZWRmLTI3ODctNGRkMC1hYjYxLTdjN2E3ZjU4NWRjMiJ9"
+  },
+  {
+    etapa: "03 · Projeto final · Escola DNC",
     titulo: "Viaja Holé",
-    descricao: "Dashboard desenvolvido para a Viaja Holé, agência de viagens e operadora de turismo especializada no público LGBTQIA+, que oferece pacotes completos, roteiros em grupo, cruzeiros temáticos e viagens para grandes eventos no Brasil e no exterior. O painel reúne os principais indicadores do negócio para apoiar as decisões comerciais da agência.",
+    descricao: "Projeto final da Formação Analista de BI da Escola DNC, desenvolvido para a Viaja Holé, agência de viagens e operadora de turismo especializada no público LGBTQIA+, com pacotes completos, roteiros em grupo, cruzeiros temáticos e viagens para grandes eventos no Brasil e no exterior. O painel reúne os principais indicadores do negócio para apoiar as decisões comerciais da agência.",
     ferramentas: ["Power BI", "DAX", "Power Query"],
     link: "https://app.powerbi.com/view?r=eyJrIjoiODMxZTlmODQtZmM0Ni00MDU0LWIwYWQtMmExNjAxNGQxY2NkIiwidCI6IjRkZjEyZWRmLTI3ODctNGRkMC1hYjYxLTdjN2E3ZjU4NWRjMiJ9"
+  },
+  {
+    etapa: "04 · Projeto final · Escola DNC",
+    titulo: "Cliente Fiel",
+    descricao: "Projeto final da Escola DNC desenvolvido para a Cliente Fiel, plataforma de tecnologia para restaurantes e deliveries que oferece cardápio digital próprio, atendimento automatizado pelo WhatsApp, programa de fidelidade e pedidos por QR Code na mesa, com mais de 1.000 restaurantes ativos. O dashboard traduz os dados da operação em indicadores estratégicos para apoiar as decisões do negócio.",
+    ferramentas: ["Power BI", "DAX", "Power Query"],
+    link: "https://app.powerbi.com/view?r=eyJrIjoiMzA2OTIzZTQtOWFkNi00YmUwLTg3NjAtNzEwMTYyMmNmZTdiIiwidCI6IjRkZjEyZWRmLTI3ODctNGRkMC1hYjYxLTdjN2E3ZjU4NWRjMiJ9"
   }
 ];
 
@@ -115,7 +138,7 @@ projetos.forEach(p => {
   el.className = "project";
   el.innerHTML = `
     <div class="project-head">
-      <h3></h3><p></p>
+      <span class="etapa"></span><h3></h3><p></p>
       <div class="tags">${p.ferramentas.map(f => `<span class="tag"></span>`).join("")}</div>
     </div>
     <div class="frame">
@@ -125,6 +148,7 @@ projetos.forEach(p => {
     </div>
     ${p.link ? `<div class="project-foot"><a target="_blank" rel="noopener">Abrir em tela cheia ↗</a></div>` : ""}
   `;
+  el.querySelector(".etapa").textContent = p.etapa || "";
   el.querySelector("h3").textContent = p.titulo;
   el.querySelector("p").textContent = p.descricao;
   el.querySelectorAll(".tag").forEach((t, i) => t.textContent = p.ferramentas[i]);
